@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impulso Tech | WiFi Profesional en Santiago</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --emerald:       #059669;
+            --emerald-mid:   #047857;
+            --emerald-deep:  #065f46;
+            --emerald-light: #10B981;
+            --emerald-soft:  #34D399;
+            --emerald-bg:    #ecfdf5;
+            --emerald-bd:    #a7f3d0;
+
+            --ink:    #0c1a14;
+            --ink-80: #1a2e21;
+            --ink-60: #334d3d;
+            --slate:  #64748b;
+            --muted:  #94a3b8;
+            --line:   #e2e8f0;
+            --bg:     #f8faf9;
+            --white:  #ffffff;
+
+            --gold:   #d97706;
+
+            --sh-sm: 0 1px 3px rgba(0,0,0,.08);
+            --sh-md: 0 4px 16px rgba(0,0,0,.09);
+            --sh-lg: 0 12px 40px rgba(0,0,0,.12);
+            --sh-xl: 0 24px 60px rgba(0,0,0,.14);
+
+            --r-sm: .5rem;
+            --r:    .875rem;
+            --r-lg: 1.25rem;
+            --r-xl: 1.75rem;
+            --r-2xl:2.25rem;
+
+            --ease: cubic-bezier(.4,0,.2,1);
+            --t: .28s var(--ease);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ── UTILIDADES ──────────────────────────────── */
+        .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+        .sec { padding: 5.5rem 0; }
+        .text-c { text-align: center; }
+
+        .label {
+            display: inline-flex; align-items: center; gap: .4rem;
+            font-size: .72rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: .09em; color: var(--emerald);
+            background: var(--emerald-bg); border: 1px solid var(--emerald-bd);
+            padding: .3rem .85rem; border-radius: 50px; margin-bottom: .6rem;
+        }
+
+        .display {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-weight: 400;
+            letter-spacing: -.02em;
+            color: var(--ink);
+            line-height: 1.12;
+        }
+
+        h2.sec-title {
+            font-size: clamp(1.6rem, 4vw, 2.35rem);
+            margin-bottom: .6rem;
+        }
+        .sec-sub {
+            color: var(--slate);
+            font-size: 1rem;
+            max-width: 580px;
+            margin: 0 auto 3rem;
+        }
+
+        /* ── BADGE TOOLTIP ───────────────────────────── */
+        .badge {
+            display: inline-flex; align-items: center; gap: .4rem;
+            background: var(--emerald-bg); color: var(--emerald);
+            font-weight: 600; font-size: .79rem;
+            padding: .38rem .85rem; border-radius: 50px;
+            border: 1px solid var(--emerald-bd); white-space: nowrap;
+            cursor: default; position: relative;
+        }
+        .badge::after {
+            content: attr(data-tip);
+            position: absolute; bottom: calc(100% + 8px); left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink); color: #fff;
+            padding: .3rem .65rem; border-radius: 6px;
+            font-size: .67rem; font-weight: 500; white-space: nowrap;
+            opacity: 0; pointer-events: none; transition: opacity .2s;
+        }
+        .badge:hover::after { opacity: 1; }
+
+        /* ── BUTTONS ─────────────────────────────────── */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+            font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: .9rem;
+            padding: .72rem 1.55rem; border-radius: var(--r-lg);
+            cursor: pointer; transition: var(--t); border: 2px solid transparent;
+            text-decoration: none; outline: none; white-space: nowrap; letter-spacing: -.01em;
+        }
+        .btn:active { transform: scale(.96) !important; }
+
+        .btn-primary {
+            background: var(--emerald); color: #fff; border-color: var(--emerald);
+            box-shadow: 0 4px 16px rgba(5,150,105,.28);
+        }
+        .btn-primary:hover {
+            background: var(--emerald-mid); border-color: var(--emerald-mid);
+            box-shadow: 0 8px 28px rgba(5,150,105,.38);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent; color: var(--emerald); border-color: var(--emerald);
+        }
+        .btn-outline:hover { background: var(--emerald-bg); transform: translateY(-2px); }
+        .btn-ghost {
+            background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,.22); transform: translateY(-2px); }
+        .btn-white {
+            background: #fff; color: var(--emerald); border-color: transparent;
+            box-shadow: var(--sh-md);
+        }
+        .btn-white:hover { box-shadow: var(--sh-lg); transform: translateY(-2px); }
+        .btn-lg { padding: .88rem 2.1rem; font-size: 1rem; border-radius: var(--r-xl); }
+
+        /* ── REVEAL ──────────────────────────────────── */
+        .reveal {
+            opacity: 0; transform: translateY(32px);
+            transition: opacity .7s var(--ease), transform .7s var(--ease);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .d1 { transition-delay: .1s; }
+        .d2 { transition-delay: .2s; }
+        .d3 { transition-delay: .3s; }
+        .d4 { transition-delay: .4s; }
+
+        /* ── HEADER ──────────────────────────────────── */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 0; transition: var(--t);
+        }
+        .header.scrolled {
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 2px 24px rgba(0,0,0,.07);
+            padding: .55rem 0;
+        }
+        .header-inner {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        }
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.45rem; color: var(--white);
+            text-decoration: none; display: flex; align-items: center; gap: .5rem;
+            letter-spacing: -.01em; transition: var(--t);
+        }
+        .header.scrolled .logo { color: var(--ink); }
+        .logo-mark {
+            width: 36px; height: 36px; background: var(--emerald);
+            border-radius: var(--r); display: flex; align-items: center;
+            justify-content: center; color: #fff; font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(5,150,105,.35);
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 1.8rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: rgba(255,255,255,.85);
+            font-weight: 500; font-size: .875rem; transition: var(--t); position: relative;
+        }
+        .header.scrolled .nav-links a { color: var(--ink-60); }
+        .nav-links a:hover { color: var(--emerald-soft); }
+        .header.scrolled .nav-links a:hover { color: var(--emerald); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--emerald); transition: width .25s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .header-cta { font-size: .82rem; padding: .48rem 1.15rem; }
+        .header-btn-text { color: rgba(255,255,255,.85); font-size: .875rem; font-weight: 500; }
+        .header.scrolled .header-btn-text { color: var(--ink-60); }
+
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; padding: 6px;
+        }
+        .hamburger span {
+            display: block; width: 24px; height: 2px;
+            background: #fff; border-radius: 3px; transition: var(--t);
+        }
+        .header.scrolled .hamburger span { background: var(--ink); }
+
+        /* ── HERO ────────────────────────────────────── */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(150deg, var(--emerald-deep) 0%, var(--emerald) 50%, #0d9e65 100%);
+            position: relative; overflow: hidden;
+            display: flex; align-items: center; padding: 8rem 0 5rem;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+              radial-gradient(ellipse 70% 60% at 80% 20%, rgba(255,255,255,.07) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 40% at 10% 80%, rgba(0,0,0,.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        /* Decorative grid pattern */
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: repeating-linear-gradient(
+              0deg, rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 1px,
+              transparent 1px, transparent 60px
+            ),
+            repeating-linear-gradient(
+              90deg, rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 1px,
+              transparent 1px, transparent 60px
+            );
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 3.5rem; align-items: center; position: relative; z-index: 1;
+        }
+        .hero-text { color: #fff; }
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: .5rem;
+            background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+            color: rgba(255,255,255,.95); font-size: .78rem; font-weight: 600;
+            padding: .35rem .9rem; border-radius: 50px; margin-bottom: 1.3rem;
+            letter-spacing: .04em; text-transform: uppercase;
+        }
+        .hero-text h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 5vw, 3.1rem);
+            line-height: 1.1; color: #fff;
+            margin-bottom: 1.1rem; letter-spacing: -.02em;
+        }
+        .hero-text h1 em { font-style: italic; color: var(--emerald-soft); }
+        .hero-text .sub {
+            font-size: 1.05rem; color: rgba(255,255,255,.82);
+            margin-bottom: 1.6rem; line-height: 1.65; max-width: 460px;
+        }
+        .hero-badges { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 2rem; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: .4rem;
+            background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+            color: rgba(255,255,255,.9); font-size: .78rem; font-weight: 600;
+            padding: .35rem .85rem; border-radius: 50px;
+        }
+
+        .hero-cta { display: flex; flex-direction: column; gap: .55rem; align-items: flex-start; }
+        .hero-cta-note {
+            font-size: .78rem; color: rgba(255,255,255,.65);
+        }
+
+        /* Hero card visual */
+        .hero-visual { position: relative; }
+        .hero-img-wrap {
+            border-radius: var(--r-2xl);
+            overflow: hidden;
+            box-shadow: 0 32px 80px rgba(0,0,0,.35);
+            position: relative;
+        }
+        .hero-img-wrap img {
+            width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+        }
+        .hero-img-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(6,95,70,.55) 100%);
+        }
+        /* Floating stat cards */
+        .hero-stat {
+            position: absolute;
+            background: #fff; border-radius: var(--r-lg);
+            padding: .75rem 1.1rem; box-shadow: var(--sh-lg);
+            display: flex; align-items: center; gap: .6rem;
+        }
+        .hero-stat-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.55rem; color: var(--emerald); line-height: 1;
+        }
+        .hero-stat-lbl { font-size: .72rem; font-weight: 600; color: var(--slate); line-height: 1.3; }
+        .hero-stat-icon { font-size: 1.2rem; color: var(--emerald); }
+        .stat-tl { top: -1.2rem; left: -1.4rem; }
+        .stat-br { bottom: -1.2rem; right: -1.4rem; }
+
+        /* ── TRUST BAR ───────────────────────────────── */
+        .trust-bar {
+            background: var(--white);
+            border-bottom: 1px solid var(--line);
+            padding: 1.5rem 0;
+        }
+        .trust-inner {
+            display: flex; align-items: center; justify-content: center;
+            flex-wrap: wrap; gap: 2.5rem;
+        }
+        .trust-item {
+            display: flex; align-items: center; gap: .55rem;
+            font-size: .82rem; font-weight: 600; color: var(--ink-60);
+        }
+        .trust-item i { color: var(--emerald); font-size: 1rem; }
+
+        /* ── METRICS ─────────────────────────────────── */
+        .metrics-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem; margin-top: 3rem;
+        }
+        .metric-card {
+            background: var(--white); border-radius: var(--r-xl);
+            padding: 2rem 1.5rem; text-align: center;
+            border: 1px solid var(--line); box-shadow: var(--sh-sm);
+            transition: var(--t);
+        }
+        .metric-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); border-color: var(--emerald-bd); }
+        .metric-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem; color: var(--emerald); line-height: 1;
+        }
+        .metric-lbl { font-size: .85rem; color: var(--slate); margin-top: .4rem; font-weight: 500; }
+
+        /* ── CARDS ───────────────────────────────────── */
+        .card {
+            background: var(--white); border-radius: var(--r-xl);
+            padding: 1.8rem; box-shadow: var(--sh-sm);
+            border: 1px solid var(--line); transition: var(--t); position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, var(--emerald-bg) 0%, transparent 50%);
+            opacity: 0; transition: opacity .35s;
+        }
+        .card:hover { box-shadow: var(--sh-lg); transform: translateY(-5px); border-color: var(--emerald-bd); }
+        .card:hover::before { opacity: 1; }
+        .card-icon {
+            width: 52px; height: 52px; border-radius: var(--r);
+            background: var(--emerald-bg); display: flex; align-items: center;
+            justify-content: center; font-size: 1.3rem; color: var(--emerald);
+            margin-bottom: 1.1rem; transition: var(--t); position: relative;
+        }
+        .card:hover .card-icon { background: var(--emerald); color: #fff; transform: scale(1.08); }
+        .card h3 { font-weight: 700; font-size: 1.05rem; margin-bottom: .45rem; color: var(--ink); }
+        .card p { color: var(--slate); font-size: .875rem; line-height: 1.6; position: relative; }
+
+        .g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+        .g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+        .g2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; }
+
+        /* ── QUOTE ───────────────────────────────────── */
+        .quote-block {
+            background: linear-gradient(135deg, var(--emerald-bg), #f0fdf6);
+            border-left: 4px solid var(--emerald);
+            border-radius: 0 var(--r-lg) var(--r-lg) 0;
+            padding: 1.4rem 1.8rem; margin: 2.5rem 0;
+            font-style: italic; font-size: 1.05rem;
+            color: var(--ink-60); font-weight: 500;
+        }
+
+        /* ── PLANS ───────────────────────────────────── */
+        .plans-wrapper {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .plans-row2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            background: var(--white);
+            border-radius: var(--r-xl);
+            padding: 2rem 1.75rem;
+            box-shadow: var(--sh-sm);
+            border: 2px solid var(--line);
+            transition: var(--t);
+            position: relative;
+            display: flex; flex-direction: column;
+        }
+        .plan-card:hover {
+            box-shadow: var(--sh-lg);
+            transform: translateY(-6px);
+            border-color: var(--emerald-bd);
+        }
+        .plan-card.featured {
+            border-color: var(--emerald);
+            background: linear-gradient(160deg, #f0fdf6 0%, #fff 40%);
+            box-shadow: 0 8px 40px rgba(5,150,105,.18);
+        }
+        .plan-chip {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: var(--emerald); color: #fff;
+            font-size: .68rem; font-weight: 800; letter-spacing: .06em;
+            padding: .28rem 1rem; border-radius: 50px; text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .plan-header { margin-bottom: 1.4rem; }
+        .plan-name {
+            font-size: .72rem; font-weight: 800; letter-spacing: .08em;
+            text-transform: uppercase; color: var(--emerald); margin-bottom: .5rem;
+        }
+        .plan-price {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.2rem; color: var(--ink); line-height: 1;
+        }
+        .plan-price .unit { font-family: 'DM Sans', sans-serif; font-size: .82rem; font-weight: 500; color: var(--slate); }
+        .plan-desc { font-size: .82rem; color: var(--slate); margin-top: .3rem; }
+
+        .plan-divider { border: none; border-top: 1px solid var(--line); margin: 1.2rem 0; }
+
+        .plan-features { list-style: none; flex: 1; margin-bottom: 1.5rem; }
+        .plan-features li {
+            display: flex; align-items: flex-start; gap: .55rem;
+            font-size: .84rem; color: var(--ink-60); padding: .35rem 0;
+            border-bottom: 1px dashed rgba(0,0,0,.05);
+        }
+        .plan-features li:last-child { border-bottom: none; }
+        .plan-features li i { color: var(--emerald); font-size: .8rem; margin-top: .2rem; flex-shrink: 0; }
+
+        /* ── TESTIMONIALS ────────────────────────────── */
+        .t-card {
+            background: var(--white); border-radius: var(--r-xl);
+            padding: 1.8rem; box-shadow: var(--sh-sm); border: 1px solid var(--line);
+            transition: var(--t);
+        }
+        .t-card:hover { box-shadow: var(--sh-md); transform: translateY(-3px); }
+        .t-stars { color: var(--gold); margin-bottom: .6rem; font-size: .9rem; letter-spacing: .05rem; }
+        .t-text { font-style: italic; color: var(--slate); line-height: 1.65; margin-bottom: 1.1rem; font-size: .9rem; }
+        .t-author { font-weight: 700; color: var(--ink); font-size: .88rem; }
+        .t-location { font-size: .75rem; color: var(--muted); margin-top: .1rem; }
+
+        /* ── CAROUSEL ────────────────────────────────── */
+        .carousel-wrap { position: relative; overflow: hidden; }
+        .carousel-track { display: flex; transition: transform .5s var(--ease); gap: 1.5rem; }
+        .carousel-slide { min-width: calc(33.333% - 1rem); flex-shrink: 0; }
+        .carousel-dots {
+            display: flex; justify-content: center; gap: .5rem; margin-top: 1.5rem;
+        }
+        .dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: var(--line); border: none; cursor: pointer; transition: var(--t);
+        }
+        .dot.active { background: var(--emerald); width: 28px; border-radius: 10px; }
+
+        /* ── ACCORDION ───────────────────────────────── */
+        .acc-item {
+            background: var(--white); border: 1px solid var(--line);
+            border-radius: var(--r-lg); margin-bottom: .75rem; overflow: hidden;
+        }
+        .acc-head {
+            padding: 1.1rem 1.5rem; cursor: pointer; font-weight: 600; font-size: .93rem;
+            display: flex; justify-content: space-between; align-items: center;
+            color: var(--ink); user-select: none; transition: background .2s;
+        }
+        .acc-head:hover { background: var(--bg); }
+        .acc-head i { transition: transform .35s; color: var(--emerald); font-size: .85rem; }
+        .acc-item.open .acc-head i { transform: rotate(180deg); }
+        .acc-body {
+            max-height: 0; overflow: hidden;
+            transition: max-height .45s ease, padding .45s ease;
+            padding: 0 1.5rem; color: var(--slate); font-size: .88rem; line-height: 1.65;
+        }
+        .acc-item.open .acc-body { max-height: 300px; padding: 0 1.5rem 1.2rem; }
+
+        /* ── MODAL ───────────────────────────────────── */
+        .modal-bg {
+            position: fixed; inset: 0;
+            background: rgba(12,26,20,.55);
+            backdrop-filter: blur(6px);
+            z-index: 2000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity .3s;
+        }
+        .modal-bg.open { opacity: 1; pointer-events: auto; }
+        .modal-box {
+            background: var(--white); border-radius: var(--r-2xl);
+            padding: 2.5rem; max-width: 460px; width: 90%;
+            box-shadow: var(--sh-xl); position: relative;
+            transform: translateY(24px); transition: transform .35s var(--ease);
+        }
+        .modal-bg.open .modal-box { transform: translateY(0); }
+        .modal-close {
+            position: absolute; top: 1rem; right: 1.2rem;
+            background: none; border: none; font-size: 1.3rem;
+            cursor: pointer; color: var(--muted); transition: var(--t);
+        }
+        .modal-close:hover { color: var(--ink); transform: rotate(90deg); }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label {
+            display: block; font-weight: 600; font-size: .82rem;
+            margin-bottom: .3rem; color: var(--ink-60);
+        }
+        .form-group input, .form-group select {
+            width: 100%; padding: .68rem 1rem;
+            border: 2px solid var(--line); border-radius: var(--r);
+            font-family: 'DM Sans', sans-serif; font-size: .88rem;
+            transition: var(--t); background: var(--bg); outline: none; color: var(--ink);
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 4px rgba(5,150,105,.1);
+            background: var(--white);
+        }
+
+        /* ── CTA SECTION ─────────────────────────────── */
+        .cta-section {
+            background: linear-gradient(140deg, var(--emerald-deep) 0%, var(--emerald) 60%, #0d9e65 100%);
+            color: #fff; text-align: center; padding: 5.5rem 0; position: relative; overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute; width: 600px; height: 600px;
+            border-radius: 50%; background: rgba(255,255,255,.05);
+            top: -200px; right: -200px; pointer-events: none;
+        }
+        .cta-section::after {
+            content: '';
+            position: absolute; width: 400px; height: 400px;
+            border-radius: 50%; background: rgba(0,0,0,.08);
+            bottom: -150px; left: -100px; pointer-events: none;
+        }
+        .cta-inner { position: relative; z-index: 1; }
+        .cta-section h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: #fff; margin-bottom: .8rem; letter-spacing: -.02em;
+        }
+        .cta-section p { font-size: 1.05rem; color: rgba(255,255,255,.82); margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+        /* ── WHATSAPP ─────────────────────────────────── */
+        .wa-btn {
+            position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 1500;
+            width: 60px; height: 60px; border-radius: 50%;
+            background: #25D366; color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.7rem; box-shadow: 0 6px 24px rgba(37,211,102,.45);
+            text-decoration: none; transition: var(--t);
+            animation: wa-pulse 2.5s infinite;
+        }
+        .wa-btn:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,.55); }
+        @keyframes wa-pulse {
+            0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,.45); }
+            50% { box-shadow: 0 6px 36px rgba(37,211,102,.7), 0 0 0 14px rgba(37,211,102,.08); }
+        }
+
+        /* ── FOOTER ──────────────────────────────────── */
+        .footer {
+            background: var(--ink); color: #94a3b8;
+            padding: 4rem 0 1.5rem; font-size: .875rem;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2.5rem; padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+        .footer h4 { color: var(--white); font-weight: 700; margin-bottom: 1rem; font-size: .93rem; }
+        .footer a { color: #94a3b8; text-decoration: none; transition: var(--t); }
+        .footer a:hover { color: var(--emerald-soft); }
+        .footer-links { display: flex; flex-direction: column; gap: .5rem; }
+        .footer-links a { display: flex; align-items: center; gap: .4rem; }
+        .footer-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem; color: var(--white); margin-bottom: .8rem;
+            display: flex; align-items: center; gap: .5rem;
+        }
+        .footer-logo .mark {
+            width: 32px; height: 32px; background: var(--emerald); border-radius: var(--r-sm);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'DM Sans', sans-serif; font-size: .9rem;
+        }
+        .footer-desc { line-height: 1.7; margin-bottom: .8rem; }
+        .footer-social { display: flex; gap: .6rem; margin-top: .8rem; }
+        .social-btn {
+            width: 36px; height: 36px; border-radius: var(--r-sm);
+            background: rgba(255,255,255,.07); color: #94a3b8;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .9rem; text-decoration: none; transition: var(--t);
+        }
+        .social-btn:hover { background: var(--emerald); color: var(--white); }
+        .footer-bottom {
+            padding-top: 1.5rem; text-align: center;
+            color: #475569; font-size: .78rem;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
+        }
+
+        /* ── RESPONSIVE ──────────────────────────────── */
+        @media (max-width: 1024px) {
+            .plans-wrapper { grid-template-columns: 1fr 1fr; }
+            .plans-row2 { grid-template-columns: 1fr 1fr; max-width: 100%; }
+            .g4 { grid-template-columns: 1fr 1fr; }
+            .carousel-slide { min-width: calc(50% - .75rem); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .metrics-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-visual { display: none; }
+            .hero-cta { align-items: center; }
+            .hero-text .sub { margin-left: auto; margin-right: auto; }
+            .hero-badges { justify-content: center; }
+            .g3, .g2 { grid-template-columns: 1fr; }
+            .plans-wrapper { grid-template-columns: 1fr; }
+            .plans-row2 { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .header-cta { display: none; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: var(--white); padding: 1.5rem; gap: 1rem;
+                box-shadow: var(--sh-lg); border-radius: 0 0 var(--r-xl) var(--r-xl);
+            }
+            .nav-links.open a { color: var(--ink-60); }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-logo { justify-content: center; }
+            .footer-social { justify-content: center; }
+            .footer-bottom { justify-content: center; }
+            .carousel-slide { min-width: 88%; }
+            .trust-inner { gap: 1.2rem; }
+            .metrics-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .sec { padding: 3.5rem 0; }
+            .hero { padding: 6.5rem 0 3.5rem; }
+            .btn-lg { padding: .75rem 1.55rem; font-size: .9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="header" id="header">
+    <div class="container header-inner">
+        <a href="#" class="logo">
+            <span class="logo-mark"><i class="fa-solid fa-wifi"></i></span>
+            Impulso Tech
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#culpables">Diagnóstico</a></li>
+                <li><a href="#solucion">Solución</a></li>
+                <li><a href="#planes">Planes</a></li>
+                <li><a href="#testimonios">Casos</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+        <div style="display:flex;align-items:center;gap:1.2rem;">
+            <a href="https://wa.me/56963571251" target="_blank" class="header-btn-text" style="text-decoration:none; display:flex; align-items:center; gap:.4rem;">
+                <i class="fa-brands fa-whatsapp" style="color:#25D366;font-size:1.1rem;"></i>
+                +56 9 6357 1251
+            </a>
+            <a href="#cta-final" class="btn btn-primary header-cta">Agendar →</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menú">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="hero">
+    <div class="container hero-grid">
+        <div class="hero-text reveal">
+            <div class="hero-eyebrow">
+                <i class="fa-solid fa-circle-check"></i> Técnico certificado Cisco CCNA · Santiago RM
+            </div>
+            <h1>¿Tu WiFi te falla cuando más lo <em>necesitas</em>?</h1>
+            <p class="sub">
+                Diagnosticamos y solucionamos redes deficientes en hogares y pymes de Santiago. Instalación profesional, sin tecnicismos y con resultados garantizados.
+            </p>
+            <div class="hero-badges">
+                <span class="hero-badge">🏆 CCNA Certificado</span>
+                <span class="hero-badge">📍 Toda la RM</span>
+                <span class="hero-badge">⚡ Respuesta en 24h</span>
+            </div>
+            <div class="hero-cta">
+                <a href="#" class="btn btn-white btn-lg open-modal">
+                    🟢 &nbsp;Agenda tu diagnóstico — $35.000
+                </a>
+                <span class="hero-cta-note">Descontable 100% al contratar · Sin compromiso</span>
+            </div>
+        </div>
+        <div class="hero-visual reveal d2">
+            <div class="hero-img-wrap">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=700&q=80"
+                     alt="Técnico configurando red profesional"
+                     onerror="this.src='https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=700&q=80'">
+                <div class="hero-img-overlay"></div>
+            </div>
+            <div class="hero-stat stat-tl">
+                <span class="hero-stat-icon"><i class="fa-solid fa-users"></i></span>
+                <div>
+                    <div class="hero-stat-num">420+</div>
+                    <div class="hero-stat-lbl">Clientes<br>satisfechos</div>
+                </div>
+            </div>
+            <div class="hero-stat stat-br">
+                <span class="hero-stat-icon"><i class="fa-solid fa-star" style="color:var(--gold)"></i></span>
+                <div>
+                    <div class="hero-stat-num">4.9</div>
+                    <div class="hero-stat-lbl">Calificación<br>promedio</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ TRUST BAR ═══════════════ -->
+<div class="trust-bar">
+    <div class="container trust-inner">
+        <div class="trust-item"><i class="fa-solid fa-certificate"></i> Cisco CCNA Certified</div>
+        <div class="trust-item"><i class="fa-solid fa-shield-halved"></i> 6 meses de garantía</div>
+        <div class="trust-item"><i class="fa-solid fa-map-location-dot"></i> Toda la Región Metropolitana</div>
+        <div class="trust-item"><i class="fa-solid fa-headset"></i> Soporte en 24h hábiles</div>
+        <div class="trust-item"><i class="fa-solid fa-tag"></i> Diagnóstico 100% descontable</div>
+    </div>
+</div>
+
+<!-- ═══════════════ DIAGNÓSTICO ═══════════════ -->
+<section class="sec" style="background:var(--white);">
+    <div class="container text-c reveal">
+        <span class="label"><i class="fa-solid fa-magnifying-glass"></i> Diagnóstico real</span>
+        <h2 class="sec-title display">El WiFi lento en Santiago tiene causas concretas</h2>
+        <p class="sec-sub">Las identificamos, las explicamos en español simple y las solucionamos de raíz. Sin excusas.</p>
+    </div>
+    <div class="container">
+        <div class="metrics-grid reveal d1">
+            <div class="metric-card">
+                <div class="metric-num" data-target="8">0</div>
+                <div class="metric-lbl">Años de experiencia en redes</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-num" data-target="420">0</div>
+                <div class="metric-lbl">Instalaciones completadas</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-num" data-target="35">0</div>
+                <div class="metric-lbl">Comunas atendidas en la RM</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ LOS 3 CULPABLES ═══════════════ -->
+<section class="sec" id="culpables" style="background:var(--bg);">
+    <div class="container">
+        <div class="text-c reveal">
+            <span class="label"><i class="fa-solid fa-triangle-exclamation"></i> Causas frecuentes</span>
+            <h2 class="sec-title display">Los 3 culpables de tu conexión lenta</h2>
+        </div>
+        <div class="g3 reveal d1">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-city"></i></div>
+                <h3>Saturación en comunas densas</h3>
+                <p>Ñuñoa, Providencia, Maipú y Las Condes concentran miles de dispositivos compitiendo por el mismo espectro. Los nodos de tu ISP colapsan en horario pico y no te avisan.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+                <h3>Interferencia cruzada 2.4/5 GHz</h3>
+                <p>La densidad de redes WiFi en edificios y condominios genera interferencia masiva. Tu router intenta hablar en una sala donde todos gritan al mismo tiempo.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-router"></i></div>
+                <h3>Equipos ISP de bajo rendimiento</h3>
+                <p>Los routers de Entel, VTR y Movistar están diseñados para reducir costos, no para rendir. No soportan la demanda real de un hogar moderno con streaming, gaming y trabajo remoto.</p>
+            </div>
+        </div>
+        <div class="quote-block reveal d2">
+            💡 &nbsp;"Si tu ISP te dice que simplemente lo reinicies, el problema es la arquitectura de tu red, no tu internet."
+        </div>
+        <div class="text-c reveal d3">
+            <img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=900&q=80"
+                 alt="Vista aérea de Santiago con torres y antenas"
+                 style="width:100%;max-width:780px;border-radius:var(--r-2xl);box-shadow:var(--sh-lg);"
+                 loading="lazy"
+                 onerror="this.style.display='none'">
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ SOLUCIÓN ═══════════════ -->
+<section class="sec" id="solucion" style="background:var(--white);">
+    <div class="container">
+        <div class="text-c reveal">
+            <span class="label"><i class="fa-solid fa-wrench"></i> Nuestra metodología</span>
+            <h2 class="sec-title display">Tu red, rediseñada en 4 pasos</h2>
+            <p class="sec-sub">No parcheamos problemas. Diseñamos la red correcta para tu espacio desde cero.</p>
+        </div>
+        <div class="g4 reveal d1">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-bridge"></i></div>
+                <h3>Modo Bridge</h3>
+                <p>Liberamos tu red del router del ISP configurándolo en modo puente. Eliminamos el cuello de botella principal desde el primer paso.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-network-wired"></i></div>
+                <h3>WiFi 6 / Mesh profesional</h3>
+                <p>Instalamos equipos de grado empresarial — ASUS, TP-Link AX, UniFi — con cobertura real y sin zonas muertas en tu espacio.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-sliders"></i></div>
+                <h3>Configuración empresarial</h3>
+                <p>Aplicamos QoS, segmentación por VLANs, canales sin interferencia y DNS optimizado. Tu red, con el mismo rigor que la de una empresa.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Monitoreo post-instalación</h3>
+                <p>Revisamos el rendimiento durante 7 días y ajustamos parámetros según el uso real. El trabajo no termina cuando nos vamos.</p>
+            </div>
+        </div>
+
+        <!-- Split: texto + imagen -->
+        <div class="g2 reveal d2" style="margin-top:4rem; align-items:center;">
+            <div>
+                <span class="label"><i class="fa-solid fa-medal"></i> Confianza profesional</span>
+                <h2 class="display" style="font-size:1.85rem;margin-bottom:1rem;margin-top:.4rem;">No es "el amigo que sabe de computación"</h2>
+                <p style="color:var(--slate);line-height:1.75;margin-bottom:1.5rem;">
+                    Somos técnicos con certificación <strong>Cisco CCNA Routing & Switching</strong>. Diagnosticamos con herramientas profesionales, diseñamos la arquitectura adecuada para tu espacio y garantizamos resultados medibles. No improvisamos.
+                </p>
+                <div style="display:flex;flex-wrap:wrap;gap:.6rem;">
+                    <span class="badge" data-tip="Cisco Certified Network Associate">🏆 CCNA Routing & Switching</span>
+                    <span class="badge" data-tip="6 meses de garantía en cada instalación">🛡️ Garantía incluida</span>
+                </div>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1581092921461-39b9d317f6b7?auto=format&fit=crop&w=620&q=80"
+                     alt="Técnico certificado instalando red profesional"
+                     style="width:100%;border-radius:var(--r-2xl);box-shadow:var(--sh-xl);"
+                     loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=620&q=80'">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ PLANES ═══════════════ -->
+<section class="sec" id="planes" style="background:var(--bg);">
+    <div class="container">
+        <div class="text-c reveal">
+            <span class="label"><i class="fa-solid fa-list-check"></i> Planes y precios</span>
+            <h2 class="sec-title display">Precios transparentes, sin letra chica</h2>
+            <p class="sec-sub">Todos los planes incluyen instalación profesional. Elige el que se ajusta a tu necesidad.</p>
+        </div>
+
+        <!-- Fila 1: 3 planes principales -->
+        <div class="plans-wrapper reveal d1">
+            <!-- Plan 1: Diagnóstico -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-name">Diagnóstico Exprés</div>
+                    <div class="plan-price">$35.000 <span class="unit">/ visita</span></div>
+                    <div class="plan-desc">El punto de partida. Entiendes el problema antes de gastar.</div>
+                </div>
+                <hr class="plan-divider">
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> Visita técnica presencial</li>
+                    <li><i class="fa-solid fa-check"></i> Análisis de cobertura y señal</li>
+                    <li><i class="fa-solid fa-check"></i> Informe detallado en español</li>
+                    <li><i class="fa-solid fa-check"></i> Recomendación de solución</li>
+                    <li><i class="fa-solid fa-check"></i> 100% descontable al contratar</li>
+                </ul>
+                <a href="#" class="btn btn-outline open-modal" style="width:100%;justify-content:center;">Agendar diagnóstico</a>
+            </div>
+
+            <!-- Plan 2: DESTACADO -->
+            <div class="plan-card featured">
+                <div class="plan-chip">Más popular</div>
+                <div class="plan-header">
+                    <div class="plan-name">Optimización Hogar</div>
+                    <div class="plan-price">$120.000 <span class="unit">/ único</span></div>
+                    <div class="plan-desc">La solución completa para hogares de hasta 120 m².</div>
+                </div>
+                <hr class="plan-divider">
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> Router WiFi 6 AX55 incluido</li>
+                    <li><i class="fa-solid fa-check"></i> Configuración Modo Bridge ISP</li>
+                    <li><i class="fa-solid fa-check"></i> QoS para streaming y gaming</li>
+                    <li><i class="fa-solid fa-check"></i> Cobertura hasta 120 m²</li>
+                    <li><i class="fa-solid fa-check"></i> 7 días de monitoreo</li>
+                    <li><i class="fa-solid fa-check"></i> Garantía 6 meses</li>
+                </ul>
+                <a href="#" class="btn btn-primary open-modal" style="width:100%;justify-content:center;">Lo quiero ahora</a>
+            </div>
+
+            <!-- Plan 3: Mesh -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-name">Mesh Hogar Premium</div>
+                    <div class="plan-price">$250–380K <span class="unit">/ único</span></div>
+                    <div class="plan-desc">Para casas de 2 pisos o más de 120 m² con zonas muertas.</div>
+                </div>
+                <hr class="plan-divider">
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> Sistema Mesh 2–3 nodos</li>
+                    <li><i class="fa-solid fa-check"></i> Cobertura total 2 pisos</li>
+                    <li><i class="fa-solid fa-check"></i> WiFi 6 con roaming seamless</li>
+                    <li><i class="fa-solid fa-check"></i> App de gestión incluida</li>
+                    <li><i class="fa-solid fa-check"></i> Ideal Ñuñoa / Providencia</li>
+                    <li><i class="fa-solid fa-check"></i> Garantía 6 meses</li>
+                </ul>
+                <a href="#" class="btn btn-outline open-modal" style="width:100%;justify-content:center;">Cotizar gratis</a>
+            </div>
+        </div>
+
+        <!-- Fila 2: 2 planes complementarios -->
+        <div class="plans-row2 reveal d2">
+            <!-- Plan 4: Pyme -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-name">Pyme Profesional</div>
+                    <div class="plan-price">$450–700K <span class="unit">/ proyecto</span></div>
+                    <div class="plan-desc">Infraestructura de red empresarial para oficinas y locales.</div>
+                </div>
+                <hr class="plan-divider">
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> Equipos UniFi Enterprise</li>
+                    <li><i class="fa-solid fa-check"></i> Red segmentada por VLAN</li>
+                    <li><i class="fa-solid fa-check"></i> VPN sitio a sitio</li>
+                    <li><i class="fa-solid fa-check"></i> Soporte prioritario</li>
+                    <li><i class="fa-solid fa-check"></i> Hasta 50 usuarios simultáneos</li>
+                </ul>
+                <a href="#" class="btn btn-outline open-modal" style="width:100%;justify-content:center;">Cotizar proyecto</a>
+            </div>
+
+            <!-- Plan 5: Soporte -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-name">Soporte Mensual</div>
+                    <div class="plan-price">$20–40K <span class="unit">/ mes</span></div>
+                    <div class="plan-desc">Tranquilidad total. Tu red siempre en manos expertas.</div>
+                </div>
+                <hr class="plan-divider">
+                <ul class="plan-features">
+                    <li><i class="fa-solid fa-check"></i> Monitoreo continuo 24/7</li>
+                    <li><i class="fa-solid fa-check"></i> Visitas de mantención incluidas</li>
+                    <li><i class="fa-solid fa-check"></i> Ajustes remotos sin costo extra</li>
+                    <li><i class="fa-solid fa-check"></i> Respuesta garantizada en 4 horas</li>
+                    <li><i class="fa-solid fa-check"></i> Sin contratos de permanencia</li>
+                </ul>
+                <a href="#" class="btn btn-outline open-modal" style="width:100%;justify-content:center;">Suscribirme</a>
+            </div>
+        </div>
+
+        <p class="text-c reveal d3" style="margin-top:1.5rem;font-size:.82rem;color:var(--slate);">
+            ¿Tienes dudas sobre qué plan te conviene? <a href="https://wa.me/56963571251" target="_blank" style="color:var(--emerald);font-weight:600;">Escríbenos por WhatsApp</a> y te orientamos sin costo.
+        </p>
+    </div>
+</section>
+
+<!-- ═══════════════ CASOS DE ÉXITO ═══════════════ -->
+<section class="sec" id="testimonios" style="background:var(--white);">
+    <div class="container">
+        <div class="text-c reveal">
+            <span class="label"><i class="fa-solid fa-arrow-trend-up"></i> Resultados reales</span>
+            <h2 class="sec-title display">Antes y después en proyectos reales</h2>
+        </div>
+        <div class="carousel-wrap reveal d1" id="carousel">
+            <div class="carousel-track" id="cTrack">
+                <div class="carousel-slide">
+                    <div class="t-card">
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text"><strong>Antes:</strong> WiFi que no llegaba al segundo piso en Ñuñoa. Videollamadas imposibles desde el dormitorio.<br><strong>Después:</strong> Mesh WiFi 6 con cobertura total en 3 pisos. Zoom en 4K sin un solo corte en 6 meses.</p>
+                        <div class="t-author">Casa familiar — Ñuñoa</div>
+                        <div class="t-location">3 pisos · 6 dispositivos · Mesh AX</div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="t-card">
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text"><strong>Antes:</strong> Consultorio dental en Providencia. Sistema de fichas clínicas caía constantemente, perdiendo reservas.<br><strong>Después:</strong> Red UniFi segmentada. Cero caídas en 9 meses. Agenda digital sin latencia.</p>
+                        <div class="t-author">Clínica Dental — Providencia</div>
+                        <div class="t-location">12 equipos · UniFi · VLAN segmentada</div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="t-card">
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text"><strong>Antes:</strong> Depto en Las Condes: el router de VTR no cubría ni el living. Buffer en Netflix cada 10 minutos.<br><strong>Después:</strong> Router AX55 en Bridge + canales optimizados. Streaming 4K sin buffer en toda la casa.</p>
+                        <div class="t-author">Departamento — Las Condes</div>
+                        <div class="t-location">90 m² · Router AX55 · Bridge Mode</div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-dots" id="cDots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIOS ═══════════════ -->
+<section class="sec" style="background:var(--bg);">
+    <div class="container">
+        <div class="text-c reveal">
+            <span class="label"><i class="fa-solid fa-comments"></i> Testimonios</span>
+            <h2 class="sec-title display">Lo que dicen nuestros clientes</h2>
+        </div>
+        <div class="g3 reveal d1">
+            <div class="t-card">
+                <div class="t-stars">★★★★★</div>
+                <p class="t-text">"Pasé de reiniciar el router tres veces al día a olvidarme por completo del WiFi. El técnico identificó interferencias que ni yo sospechaba. ¡Un antes y un después total!"</p>
+                <div class="t-author">Carolina M.</div>
+                <div class="t-location">Ñuñoa · Hogar 2 pisos</div>
+            </div>
+            <div class="t-card">
+                <div class="t-stars">★★★★★</div>
+                <p class="t-text">"En mi consultorio la conexión es crítica. Después de la instalación UniFi, cero caídas. Mis pacientes ya no esperan por 'el sistema lento'. Lo recomiendo sin dudarlo."</p>
+                <div class="t-author">Roberto S.</div>
+                <div class="t-location">Providencia · Clínica dental</div>
+            </div>
+            <div class="t-card">
+                <div class="t-stars">★★★★★</div>
+                <p class="t-text">"El diagnóstico fue rapidísimo y clarísimo. Me explicaron todo sin tecnicismos y la solución funcionó desde el minuto uno. Valió cada peso del diagnóstico."</p>
+                <div class="t-author">Felipe R.</div>
+                <div class="t-location">Las Condes · Departamento</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ FAQ ═══════════════ -->
+<section class="sec" id="faq" style="background:var(--white);">
+    <div class="container" style="max-width:720px;">
+        <div class="text-c reveal">
+            <span class="label"><i class="fa-solid fa-circle-question"></i> FAQ</span>
+            <h2 class="sec-title display">Preguntas frecuentes</h2>
+        </div>
+        <div class="reveal d1">
+            <div class="acc-item">
+                <div class="acc-head">¿El diagnóstico de $35.000 es realmente descontable? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="acc-body">Sí, al 100%. Si después del diagnóstico decides contratar cualquier plan de optimización o instalación, el monto completo se descuenta del valor final. Es una visita sin riesgo para ti.</div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-head">¿Cubren todas las comunas de la Región Metropolitana? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="acc-body">Sí, atendemos toda la RM: Santiago centro, Ñuñoa, Providencia, Las Condes, Maipú, La Florida, Vitacura, Lo Barnechea y comunas periféricas. El desplazamiento está incluido en el precio del plan.</div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-head">¿Qué garantía tienen las instalaciones? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="acc-body">6 meses de garantía en todas nuestras instalaciones de equipos. Si algo falla por configuración o instalación, lo resolvemos sin costo adicional. Los equipos vienen con garantía del fabricante de al menos 1 año.</div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-head">¿Necesito autorización del edificio para instalar Mesh? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="acc-body">No. Los sistemas Mesh se instalan dentro de tu departamento o casa. No requieren perforaciones externas ni modificaciones a la infraestructura del edificio. Es 100% interno e inalámbrico entre nodos.</div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-head">¿Cuánto tiempo tarda una instalación? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="acc-body">La mayoría de las instalaciones residenciales se completan en 2–4 horas. Los proyectos de pyme pueden tomar entre 4 y 8 horas dependiendo de la complejidad. Siempre te informamos el tiempo estimado antes de comenzar.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ CTA FINAL ═══════════════ -->
+<section class="cta-section" id="cta-final">
+    <div class="container cta-inner reveal">
+        <span class="label" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff;margin-bottom:1rem;">
+            <i class="fa-solid fa-bolt"></i> Sin compromiso
+        </span>
+        <h2>¿Listo para un WiFi que funcione de verdad?</h2>
+        <p>Agenda tu diagnóstico hoy. Sin compromiso. Si no contratas, al menos sabrás exactamente qué está fallando en tu red.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+            <a href="#" class="btn btn-white btn-lg open-modal">🟢 &nbsp;Agenda por $35.000</a>
+            <a href="https://wa.me/56963571251?text=Hola%20Impulso%20Tech%2C%20quiero%20saber%20m%C3%A1s%20sobre%20sus%20servicios%20WiFi" target="_blank" class="btn btn-ghost btn-lg">
+                <i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp
+            </a>
+        </div>
+        <p style="margin-top:1rem;font-size:.8rem;color:rgba(255,255,255,.6);">Descontable al 100% · Sin compromiso · Toda la RM</p>
+    </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">
+                    <span class="mark"><i class="fa-solid fa-wifi"></i></span>
+                    Impulso Tech
+                </div>
+                <p class="footer-desc">Soluciones profesionales de redes WiFi para hogares y pymes en Santiago de Chile. Técnicos certificados Cisco CCNA. Resultados garantizados.</p>
+                <p style="font-size:.8rem;"><i class="fa-solid fa-map-pin" style="color:var(--emerald);margin-right:.3rem;"></i> Región Metropolitana, Chile</p>
+                <div class="footer-social">
+                    <a href="https://wa.me/56963571251" target="_blank" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Servicios</h4>
+                <div class="footer-links">
+                    <a href="#planes">Diagnóstico WiFi</a>
+                    <a href="#planes">Optimización Hogar</a>
+                    <a href="#planes">Mesh Premium</a>
+                    <a href="#planes">Redes Pyme</a>
+                    <a href="#planes">Soporte Mensual</a>
+                </div>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <div class="footer-links">
+                    <a href="https://wa.me/56963571251" target="_blank">
+                        <i class="fa-brands fa-whatsapp" style="color:#25D366;"></i>
+                        +56 9 6357 1251
+                    </a>
+                    <a href="mailto:contacto@impulsotech.cl">
+                        <i class="fa-regular fa-envelope"></i>
+                        contacto@impulsotech.cl
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4>Horario</h4>
+                <p style="line-height:2;">
+                    Lun – Vie: 9:00 – 19:00<br>
+                    Sábados: 10:00 – 14:00<br>
+                    <span style="color:var(--emerald-soft);font-size:.8rem;">Emergencias 24/7 con soporte mensual</span>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Impulso Tech SpA. Todos los derechos reservados.</span>
+            <span>Hecho con ❤️ en Santiago, Chile</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════════════ WHATSAPP ═══════════════ -->
+<a href="https://wa.me/56963571251?text=Hola%20Impulso%20Tech%2C%20quiero%20saber%20m%C3%A1s%20sobre%20sus%20servicios%20WiFi"
+   class="wa-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- ═══════════════ MODAL ═══════════════ -->
+<div class="modal-bg" id="modal">
+    <div class="modal-box">
+        <button class="modal-close" id="mClose">×</button>
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:.25rem;color:var(--ink);">Reserva tu diagnóstico</h3>
+        <p style="color:var(--slate);font-size:.83rem;margin-bottom:1.5rem;">$35.000 — 100% descontable al contratar. Sin compromiso.</p>
+        <form id="form">
+            <div class="form-group">
+                <label>Nombre completo</label>
+                <input type="text" id="f-nombre" placeholder="Ej: Carolina Muñoz" required>
+            </div>
+            <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="f-email" placeholder="carolina@email.com" required>
+            </div>
+            <div class="form-group">
+                <label>WhatsApp</label>
+                <input type="tel" id="f-tel" placeholder="+56 9 XXXX XXXX" required>
+            </div>
+            <div class="form-group">
+                <label>Comuna</label>
+                <select id="f-comuna" required>
+                    <option value="">Selecciona tu comuna</option>
+                    <option>Ñuñoa</option>
+                    <option>Providencia</option>
+                    <option>Las Condes</option>
+                    <option>Maipú</option>
+                    <option>La Florida</option>
+                    <option>Santiago Centro</option>
+                    <option>Vitacura</option>
+                    <option>Lo Barnechea</option>
+                    <option>Otra</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:.5rem;">
+                🟢 &nbsp;Confirmar reserva
+            </button>
+            <p style="text-align:center;font-size:.72rem;color:var(--muted);margin-top:.6rem;">Te contactaremos en menos de 24 horas hábiles por WhatsApp.</p>
+        </form>
+    </div>
+</div>
+
+<script>
+(function(){
+    // Header scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Hamburger
+    const ham = document.getElementById('hamburger');
+    const nav = document.getElementById('navLinks');
+    ham.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+    // Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); } });
+    }, { threshold:.1, rootMargin:'0px 0px -40px 0px' }).observe
+        || reveals.forEach(r => r.classList.add('visible')); // fallback
+    const ro = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); ro.unobserve(e.target); }});
+    }, { threshold:.1, rootMargin:'0px 0px -40px 0px' });
+    reveals.forEach(r => ro.observe(r));
+
+    // Counters
+    const nums = document.querySelectorAll('.metric-num[data-target]');
+    const co = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if(!e.isIntersecting) return;
+            const el = e.target;
+            const target = +el.dataset.target;
+            const t0 = performance.now();
+            const dur = 1800;
+            const tick = (now) => {
+                const p = Math.min((now - t0) / dur, 1);
+                el.textContent = Math.floor((1 - Math.pow(1-p,3)) * target);
+                if(p < 1) requestAnimationFrame(tick); else el.textContent = target;
+            };
+            requestAnimationFrame(tick);
+            co.unobserve(el);
+        });
+    }, { threshold:.5 });
+    nums.forEach(n => co.observe(n));
+
+    // Accordion
+    document.querySelectorAll('.acc-item').forEach(item => {
+        item.querySelector('.acc-head').addEventListener('click', () => {
+            const open = item.classList.contains('open');
+            document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+            if(!open) item.classList.add('open');
+        });
+    });
+
+    // Carousel
+    const track = document.getElementById('cTrack');
+    const dotsC = document.getElementById('cDots');
+    const slides = track.querySelectorAll('.carousel-slide');
+    let cur = 0;
+    slides.forEach((_, i) => {
+        const d = document.createElement('button');
+        d.className = 'dot' + (i===0?' active':'');
+        d.addEventListener('click', () => go(i));
+        dotsC.appendChild(d);
+    });
+    const dots = dotsC.querySelectorAll('.dot');
+    function go(i){
+        cur = i;
+        const w = slides[0].getBoundingClientRect().width + 24;
+        track.style.transform = `translateX(-${cur*w}px)`;
+        dots.forEach((d,j) => d.classList.toggle('active', j===i));
+    }
+    setInterval(() => go((cur+1)%slides.length), 5500);
+    window.addEventListener('resize', () => setTimeout(() => go(cur), 200));
+
+    // Modal
+    const modal = document.getElementById('modal');
+    const open = () => { modal.classList.add('open'); document.body.style.overflow='hidden'; };
+    const close = () => { modal.classList.remove('open'); document.body.style.overflow=''; };
+    document.querySelectorAll('.open-modal').forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(); }));
+    document.getElementById('mClose').addEventListener('click', close);
+    modal.addEventListener('click', e => { if(e.target===modal) close(); });
+    document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
+
+    // Form submit
+    document.getElementById('form').addEventListener('submit', e => {
+        e.preventDefault();
+        const n = document.getElementById('f-nombre').value.trim();
+        const c = document.getElementById('f-comuna').value;
+        if(n && c){
+            alert(`✅ ¡Gracias ${n}!\n\nTu solicitud en ${c} fue recibida. Te contactaremos en menos de 24h hábiles por WhatsApp.\n\nRecuerda: el diagnóstico ($35.000) es 100% descontable al contratar.`);
+            document.getElementById('form').reset();
+            close();
+        } else {
+            alert('Por favor completa todos los campos.');
+        }
+    });
+})();
+</script>
+</body>
+</html>
